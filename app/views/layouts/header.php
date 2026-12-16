@@ -11,11 +11,26 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
     <div class="container">
         <a class="navbar-brand fw-bold" href="index.php?action=students">QLSV MVC</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="Mở menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+        <?php require __DIR__ . '/../partials/modules.php'; ?>
+        <ul class="navbar-nav me-auto ms-lg-3">
+            <?php foreach ($modules as $key => $module): ?>
+                <li class="nav-item">
+                    <a class="nav-link <?= $key === $currentKey ? 'active fw-bold' : '' ?>"
+                       href="index.php?action=<?= $module['action'] ?>"><?= $module['menu'] ?></a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
         <div class="d-flex align-items-center text-white">
             <?php if (isset($_SESSION['user'])): ?>
                 <span class="me-3">Xin chào, <strong><?= htmlspecialchars($_SESSION['user']['username']) ?></strong> (<?= htmlspecialchars($_SESSION['user']['role']) ?>)</span>
                 <a href="index.php?action=logout" class="btn btn-danger btn-sm">Đăng xuất</a>
             <?php endif; ?>
+        </div>
         </div>
     </div>
 </nav>
