@@ -2,6 +2,7 @@
 // Danh sách phân hệ quản lý, dùng chung cho thanh menu và sidebar
 $modules = [
     'student' => ['menu' => 'Quản lý sinh viên',  'title' => 'Tất cả Sinh viên',   'action' => 'students'],
+    'class'   => ['menu' => 'Quản lý lớp',        'title' => 'Tất cả Lớp học',     'action' => 'classes'],
     'major'   => ['menu' => 'Quản lý ngành',      'title' => 'Tất cả Ngành',       'action' => 'majors'],
 ];
 if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') {

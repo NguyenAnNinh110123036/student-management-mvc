@@ -26,4 +26,27 @@ class ClassModel {
         $stmt->execute();
         return $stmt->fetch();
     }
+
+    public function create(array $class) {
+        $this->run("INSERT INTO classes (class_code, class_name, major_code) VALUES (:class_code, :class_name, :major_code)", $class);
+    }
+
+    public function update(array $class) {
+        $this->run("UPDATE classes SET class_name = :class_name, major_code = :major_code WHERE class_code = :class_code", $class);
+    }
+
+    public function delete($class_code) {
+        $this->run("DELETE FROM classes WHERE class_code = :code", [':code' => $class_code]);
+    }
+
+    public function hasStudents($class_code) {
+        $stmt = $this->run("SELECT COUNT(*) FROM students WHERE class_code = :code", [':code' => $class_code]);
+        return $stmt->fetchColumn() > 0;
+    }
+
+    private function run($sql, array $params = []) {
+        $stmt = $this->db->getConnection()->prepare($sql);
+        $stmt->execute($params);
+        return $stmt;
+    }
 }

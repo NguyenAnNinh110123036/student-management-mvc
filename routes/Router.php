@@ -10,6 +10,7 @@ class Router {
 
         // --- 2. Các nhóm quản lý (danh sách, thêm, sửa, xóa) ---
         $this->addResource('students', 'student', 'StudentController');
+        $this->addResource('classes',  'class',   'ClassController');
         $this->addResource('majors',   'major',   'MajorController');
 
         $this->addRoute('student-detail', 'StudentController', 'detail');
