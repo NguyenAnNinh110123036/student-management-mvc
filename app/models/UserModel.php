@@ -20,4 +20,42 @@ class UserModel {
         }
         return false;
     }
+
+    public function all() {
+        return $this->run("SELECT username, role FROM users ORDER BY username ASC")->fetchAll();
+    }
+
+    public function findByUsername($username) {
+        $stmt = $this->run("SELECT username, role FROM users WHERE username = :username LIMIT 1", [':username' => $username]);
+        return $stmt->fetch();
+    }
+
+    public function create($username, $password, $role) {
+        $this->run("INSERT INTO users (username, password, role) VALUES (:username, :password, :role)", [
+            ':username' => $username,
+            ':password' => password_hash($password, PASSWORD_DEFAULT),
+            ':role'     => $role,
+        ]);
+    }
+
+    /* Để trống $password nghĩa là giữ nguyên mật khẩu cũ */
+    public function update($username, $role, $password = '') {
+        $this->run("UPDATE users SET role = :role WHERE username = :username", [':role' => $role, ':username' => $username]);
+        if ($password !== '') {
+            $this->run("UPDATE users SET password = :password WHERE username = :username", [
+                ':password' => password_hash($password, PASSWORD_DEFAULT),
+                ':username' => $username,
+            ]);
+        }
+    }
+
+    public function delete($username) {
+        $this->run("DELETE FROM users WHERE username = :username", [':username' => $username]);
+    }
+
+    private function run($sql, array $params = []) {
+        $stmt = $this->db->getConnection()->prepare($sql);
+        $stmt->execute($params);
+        return $stmt;
+    }
 }

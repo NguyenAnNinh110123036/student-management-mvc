@@ -12,6 +12,7 @@ class Router {
         $this->addResource('students', 'student', 'StudentController');
         $this->addResource('classes',  'class',   'ClassController');
         $this->addResource('majors',   'major',   'MajorController');
+        $this->addResource('users',    'user',    'UserController');
 
         $this->addRoute('student-detail', 'StudentController', 'detail');
     }
